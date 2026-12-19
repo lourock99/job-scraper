@@ -1,32 +1,10 @@
 # job-scraper — Project Instructions
 
-Address the user as "The Dragon". Use it naturally, not in every sentence.
-
-
 ## Tech Stack
 
 - Python 3.11 (pinned via `python-version: "3.11"` in four of the five workflows; `hourly_resume_customization.yml` pins 3.10)
 - LiteLLM (universal LLM proxy — 400+ providers); default model: `anthropic/claude-sonnet-4-5`
 - Supabase (PostgreSQL + object storage) — tables: `jobs`, `base_resume`, `customized_resumes`; buckets: `resumes`, `personalized_resumes`
-- Playwright (browser automation for LinkedIn scraping)
-- Pydantic v2 (data validation in `models.py`)
-- ReportLab (PDF generation), pdfplumber (PDF extraction)
-
-## Run Commands
-
-```bash
-# Local dev (requires .env with secrets)
-source .venv/bin/activate
-python scraper.py               # scrape LinkedIn / JSearch / USAJobs
-python score_jobs.py            # score unscored jobs against base resume
-python job_manager.py           # expire stale jobs, soft-delete old ones
-python custom_resume_generator.py  # generate tailored PDFs for top matches
-python resume_parser.py         # re-parse resume from Supabase storage
-
-# Install (first time)
-pip install -r requirements.txt
-playwright install
-```
 
 No test suite exists — manual runs and GitHub Actions logs are the verification path.
 
@@ -49,14 +27,6 @@ The Job Search repo (`../Job Search/backend/`) forks this pipeline — they are 
 ## Key Directory Structure
 
 ```
-config.py          — ALL user-editable settings (search queries, LLM model, rate limits)
-llm_client.py      — LiteLLM wrapper with token-bucket rate limiter + exponential backoff
-models.py          — Pydantic models shared across scripts
-supabase_utils.py  — All DB reads/writes; never access supabase client directly elsewhere
-scraper.py         — LinkedIn (Playwright) + JSearch (HTTP) + USAJobs + CareersFuture scrapers
-score_jobs.py      — LLM scoring pipeline; reads base_resume, writes score to jobs table
-custom_resume_generator.py — LLM resume tailoring; writes PDF to Supabase storage
-job_manager.py     — Expiry, active-check, and soft-delete logic
 supabase_setup/init.sql — Source of truth for DB schema; re-run to reset
 docs/ARCHITECTURE.md — Full system diagram (scheduling → GitHub Actions → Supabase)
 ```
