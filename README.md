@@ -7,7 +7,7 @@ This project is a comprehensive suite of tools designed to automate and enhance 
 - **Job Scraping**: Automatically scrapes job postings. ([scraper.py](scraper.py))
 - **Resume Parsing**:
   - Extracts text from PDF resumes using `pdfplumber`. ([resume_parser.py](resume_parser.py))
-  - Utilizes Google Gemini AI to parse resume text into structured data ([parse_resume_with_ai.py](parse_resume_with_ai.py))
+  - Parses resume text into structured data via the configured LLM. ([resume_parser.py](resume_parser.py))
 - **Job Scoring**: Scores job descriptions against a parsed resume using AI to determine suitability. ([score_jobs.py](score_jobs.py))
 - **Universal LLM Support**: Supports 400+ model providers (Gemini, OpenAI, Anthropic, Ollama, Groq, etc.) via a unified abstraction layer. ([llm_client.py](llm_client.py))
 - **Job Management**:
@@ -19,7 +19,9 @@ This project is a comprehensive suite of tools designed to automate and enhance 
 - **Custom PDF Resume Generation**: Generates ATS-friendly PDF resumes from structured resume data. ([pdf_generator.py](pdf_generator.py))
 - **AI-Powered Text Processing**: Leverages any configured LLM for tasks like resume parsing and job description formatting.
 - **Quota Management**: Built-in rate limiting, exponential backoff, and daily budget tracking for LLM API calls. Features dynamic model rotation (e.g., automatically switching between Gemini models) to bypass rate limitations.
-- **Automated Workflows**: Includes optimized GitHub Actions for running tasks on a schedule without exhausting quotas. ([workflows](.github/workflows/))
+- **Automated Workflows**: Includes `workflow_dispatch` GitHub Actions workflows triggered manually or by an external scheduler. ([workflows](.github/workflows/))
+
+See [docs/FEATURE-MAP.md](docs/FEATURE-MAP.md) for the verified list of Python entry points, workflows, job board processors, and core modules.
 
 ## Tech Stack
 

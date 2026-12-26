@@ -2,7 +2,7 @@
 
 ## Overview
 
-Two companion repositories form an automated job search pipeline targeting SAM/compliance roles in Atlanta. The Python backend scrapes multiple job boards daily, scores each listing against a parsed resume using an LLM, and generates tailored PDF resumes for high-scoring matches. The Next.js frontend exposes the full dataset for browsing, filtering, and application tracking.
+Two companion repositories form an automated job search pipeline using configurable role and location filters in `config.py`. The Python backend scrapes multiple job boards, scores each listing against a parsed resume using an LLM, and generates tailored PDF resumes for high-scoring matches. The Next.js frontend exposes the full dataset for browsing, filtering, and application tracking. See [FEATURE-MAP.md](FEATURE-MAP.md) for the verified index of entry points, workflows, scrapers, and modules.
 
 | Layer | Repo | Runtime |
 |---|---|---|
@@ -493,8 +493,8 @@ All settings live in `config.py`. Override via environment variables where noted
 
 | Setting | Default | Description |
 |---|---|---|
-| `LINKEDIN_LOCATION` | `Atlanta Metropolitan Area` | Location string |
-| `LINKEDIN_GEO_ID` | `90000539` | LinkedIn geo ID for Atlanta |
+| `LINKEDIN_LOCATION` | `<configured location>` | Target location string set in `config.py` |
+| `LINKEDIN_GEO_ID` | `<configured geo id>` | LinkedIn geo ID matching `LINKEDIN_LOCATION` |
 | `LINKEDIN_JOB_TYPE` | `F` | F=Full-time |
 | `LINKEDIN_JOB_POSTING_DATE` | `r86400` | Past 24 hours |
 | `LINKEDIN_F_WT` | `None` | `2` for remote-only |
